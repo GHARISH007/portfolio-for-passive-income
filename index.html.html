@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G. Harish — Designer &amp; Software Engineer</title>
+<meta name="claude:search" content="Portfolio website of G. Harish, designer and software engineer. Visitors explore services, copy contact details and prepare a WhatsApp or email enquiry. Dark navy and gold, with glittering particles and moving sun rays.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070a14;--gold:#e0a53a;--hi:#ffe3a3;--ivory:#f6f4ee;--mute:#a9b0c2;--line:rgba(224,165,58,.28);--glass:rgba(17,23,42,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--ivory);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#sky,.rays{position:fixed;inset:0;pointer-events:none}
+#sky{width:100%;height:100%;z-index:0}
+.rays{z-index:0;overflow:hidden;background:radial-gradient(circle at 85% -5%,rgba(255,200,90,.3),transparent 45%),radial-gradient(circle at 0 100%,rgba(70,90,180,.22),transparent 50%)}
+.rays i{position:absolute;top:-70vmax;right:-55vmax;width:170vmax;height:170vmax;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,213,128,.11) 0 3deg,transparent 3deg 11deg,rgba(255,213,128,.06) 11deg 13deg,transparent 13deg 23deg);
+ -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 92%);mask:radial-gradient(closest-side,#000 8%,transparent 92%);animation:spin 70s linear infinite}
+.rays i+i{animation:spin 110s linear infinite reverse;opacity:.7}
+.rays b{position:absolute;top:-30%;left:0;width:22vw;height:160%;background:linear-gradient(90deg,transparent,rgba(255,226,160,.13),transparent);transform:translateX(-40vw) rotate(18deg);animation:pass 8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pass{0%{transform:translateX(-40vw) rotate(18deg)}60%,100%{transform:translateX(130vw) rotate(18deg)}}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(20px,calc((100% - 1100px)/2));background:rgba(7,10,20,.65);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .brand{display:flex;gap:10px;align-items:center;font:600 15px Sora,sans-serif}
+nav{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+nav a:hover,nav a.on{color:var(--gold)}
+@media(max-width:620px){header .brand span{display:none}nav{gap:12px;font-size:13px}}
+@media(max-width:400px){nav a[href="#home"]{display:none}}
+section{max-width:1100px;margin:0 auto;padding:80px 20px}
+</style>
+<div class="rays" aria-hidden="true"><i></i><i></i><b></b></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+   <symbol id="logo" viewBox="208 193 178 178">
+    <g fill="none" stroke-width="15" stroke-miterlimit="6">
+     <path d="M272 307V228L297 203L323 229V252" stroke="#e0a53a"/>
+     <path d="M254 243L219 282L297 360L323 334V282H292" stroke="#f6f4ee"/>
+     <path d="M341 244L376 282L341 320" stroke="#e0a53a"/>
+    </g>
+   </symbol>
+</svg>
+<header>
+ <a class="brand" href="#home"><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span>G. Harish</span></a>
+ <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#samples">Samples</a><a href="#enquiry">Enquiry</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+
+<style>
+.hero{min-height:88vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:30px;padding-top:40px}
+.kicker{color:var(--gold);letter-spacing:.22em;font-size:13px;font-weight:600}
+h1{font-size:clamp(3rem,10vw,6.4rem);font-weight:800;margin:10px 0;background:linear-gradient(100deg,#fff 35%,var(--hi) 45%,var(--gold) 50%,#fff 62%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;white-space:nowrap}
+@keyframes shine{from{background-position:120% 0}to{background-position:-60% 0}}
+.type{font:600 clamp(1.1rem,3vw,1.5rem) Sora,sans-serif;min-height:1.7em}
+.type::after{content:"|";color:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:var(--mute);max-width:46ch;margin:14px 0 30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:40px;border:1px solid var(--gold);font:600 14px Inter,sans-serif;cursor:pointer;background:transparent;color:var(--ivory);transition:.25s}
+.btn.solid{background:linear-gradient(110deg,#c98d24,var(--hi),#c98d24);color:#191204;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(224,165,58,.55)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.emblem{position:relative;justify-self:center;width:min(340px,75vw);aspect-ratio:1;display:grid;place-items:center}
+.emblem::before,.emblem::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 60px rgba(224,165,58,.18),inset 0 0 60px rgba(224,165,58,.12);animation:spin 18s linear infinite}
+.emblem::before{border-top-color:var(--hi)}
+.emblem::after{inset:34px;border-style:dashed;animation-direction:reverse}
+.emblem svg{width:52%;height:52%;filter:drop-shadow(0 0 24px rgba(224,165,58,.7));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;text-align:center}.hero .row{justify-content:center}.hero p.sub{margin-inline:auto}.emblem{order:-1;width:220px}.emblem::after{inset:22px}}
+.clients{display:inline-flex;align-items:center;gap:18px;margin-top:34px;padding:16px 28px;border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:0 0 34px rgba(224,165,58,.22);text-align:left}
+.clients b{font:800 3.2rem/1 Sora,sans-serif;color:var(--hi);text-shadow:0 0 22px rgba(224,165,58,.8);min-width:2.4em}
+.clients p{font:600 1.15rem Sora,sans-serif;line-height:1.3}
+.clients p span{display:block;color:var(--gold);font-size:1.05rem}
+.rate i{font-style:normal;letter-spacing:.1em;background:linear-gradient(90deg,var(--gold) 90%,#4a4f63 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<section class="hero" id="home">
+ <div>
+  <div class="kicker">DESIGNER &amp; SOFTWARE ENGINEER</div>
+  <h1>G. HARISH</h1>
+  <div class="type" id="type">Website Designing</div>
+  <p class="sub">Websites, business software and brand design from Puducherry, built to look sharp and work smoothly.</p>
+  <div class="row"><a class="btn solid" href="#enquiry">Start a project</a><a class="btn" href="#services">View services</a></div>
+  <div class="clients"><b><span id="cnt">50</span>+</b><p><span class="rate" role="img" aria-label="Rated 4.5 out of 5"><i aria-hidden="true">★★★★★</i> 4.5</span>Happy Clients</p></div>
+ </div>
+ <div class="emblem">
+  <svg viewBox="208 193 178 178" role="img" aria-label="GH logo">
+   <use href="#logo" x="208" y="193" width="178" height="178"/>
+  </svg>
+ </div>
+</section>
+
+<style>
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+h2::after{content:"";display:block;width:90px;height:4px;border-radius:4px;background:var(--gold);margin-top:14px;box-shadow:0 0 14px var(--gold)}
+.lead{color:var(--mute);margin:16px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{--mx:50%;--my:50%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:26px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(240px circle at var(--mx) var(--my),rgba(224,165,58,.22),transparent 70%),var(--glass);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--gold);box-shadow:0 14px 44px rgba(224,165,58,.2)}
+.card svg{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.12rem;margin:16px 0 8px}
+.card span{display:block;color:var(--mute);font-size:14.5px}
+.card em{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--gold);font-weight:600}
+#services .card{--l:hsl(var(--h) 90% 80%);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border-color:hsl(var(--h) 60% 55% / .45);
+ background:radial-gradient(240px circle at var(--mx) var(--my),hsl(var(--h) 90% 70% / .28),transparent 70%),var(--pat),linear-gradient(145deg,hsl(var(--h) 60% 27%),hsl(var(--h) 65% 14%) 55%,hsl(var(--h) 70% 8%))}
+#services .card:hover{border-color:var(--l);box-shadow:0 14px 44px hsl(var(--h) 80% 50% / .4)}
+#services .card>svg{stroke:var(--l)}#services .card span{color:hsl(var(--h) 45% 84%)}#services .card em{color:var(--l);margin-top:auto;padding-top:14px}
+#services .card>svg.wm{position:absolute;z-index:-1;right:-28px;bottom:-30px;width:170px;height:170px;opacity:.13;stroke-width:.8;transform:rotate(-12deg);transition:transform .5s}
+#services .card:hover>svg.wm{transform:rotate(0) scale(1.12)}
+#services .card:nth-child(1){--h:212;--pat:linear-gradient(hsl(212 90% 80% / .09) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,hsl(212 90% 80% / .09) 1px,transparent 1px) 0 0/24px 24px}
+#services .card:nth-child(2){--h:165;--pat:radial-gradient(hsl(165 90% 80% / .22) 1.5px,transparent 2px) 0 0/18px 18px}
+#services .card:nth-child(3){--h:270;--pat:repeating-radial-gradient(circle at 100% 0,transparent 0 22px,hsl(270 90% 82% / .13) 22px 23px)}
+#services .card:nth-child(4){--h:36;--pat:repeating-linear-gradient(135deg,transparent 0 14px,hsl(36 90% 75% / .09) 14px 16px)}
+#services .card:nth-child(5){--h:350;--pat:repeating-linear-gradient(90deg,hsl(350 90% 85% / .3) 0 12px,transparent 12px 24px) 0 7px/100% 7px no-repeat,repeating-linear-gradient(90deg,hsl(350 90% 85% / .3) 0 12px,transparent 12px 24px) 0 calc(100% - 7px)/100% 7px no-repeat}
+#services .grid{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+#services .card{--cut:76px;padding:22px 98px 22px 28px;min-height:230px;border-radius:14px;
+ -webkit-mask:radial-gradient(circle 13px at calc(100% - var(--cut)) 0,#0000 97%,#000),radial-gradient(circle 13px at calc(100% - var(--cut)) 100%,#0000 97%,#000),radial-gradient(circle 11px at 0 50%,#0000 97%,#000),radial-gradient(circle 11px at 100% 50%,#0000 97%,#000);-webkit-mask-composite:source-in;
+ mask:radial-gradient(circle 13px at calc(100% - var(--cut)) 0,#0000 97%,#000),radial-gradient(circle 13px at calc(100% - var(--cut)) 100%,#0000 97%,#000),radial-gradient(circle 11px at 0 50%,#0000 97%,#000),radial-gradient(circle 11px at 100% 50%,#0000 97%,#000);mask-composite:intersect}
+#services .card::before{content:"★ NOW SHOWING ★";font:600 11px Inter,sans-serif;letter-spacing:.22em;color:var(--l);margin-bottom:10px}
+#services .card>svg:not(.wm){width:32px;height:32px}#services .card h3{margin:10px 0 6px}
+#services .card>svg.wm{right:64px}
+.stub{position:absolute;top:0;bottom:0;right:0;width:var(--cut);border-left:2px dashed hsl(var(--h) 80% 82% / .55);background:hsl(var(--h) 80% 75% / .1);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;font-style:normal}
+.stub i{font-style:normal}
+.stub i:first-child{writing-mode:vertical-rl;font:800 14px Sora,sans-serif;letter-spacing:.14em;color:var(--l)}
+.stub .bars{width:46px;height:38px;background:repeating-linear-gradient(90deg,var(--l) 0 2px,transparent 2px 4px,var(--l) 4px 5px,transparent 5px 9px,var(--l) 9px 12px,transparent 12px 14px)}
+.stub .no{font-size:10px;letter-spacing:.08em;color:var(--l)}
+#services .card:nth-child(n){--pat:linear-gradient(transparent,transparent);--red:#c4121f;border:0;
+ background:radial-gradient(240px circle at var(--mx) var(--my),rgba(196,18,31,.09),transparent 70%),linear-gradient(#fff,#fff);color:#1b1416}
+#services .card:nth-child(n)::before,#services .card:nth-child(n) em{color:var(--red)}
+#services .card:nth-child(n)>svg{stroke:var(--red)}
+#services .card:nth-child(n) h3{color:#1b1416}#services .card:nth-child(n) span{color:#54474a}
+#services .card:nth-child(n)>svg.wm{opacity:.08}
+#services .card .stub{background:var(--red);border-left:3px dashed #fff}
+#services .card .stub i:first-child,#services .card .stub .no{color:#fff}
+#services .card .stub .bars{box-sizing:content-box;padding:0 4px;border-block:5px solid #fff;border-radius:3px;background:repeating-linear-gradient(90deg,#1b1416 0 2px,transparent 2px 4px,#1b1416 4px 5px,transparent 5px 9px,#1b1416 9px 12px,transparent 12px 14px) content-box,#fff}
+</style>
+<section id="services">
+ <h2>Services</h2>
+ <p class="lead">Pick a card to see samples or start an enquiry.</p>
+ <div class="grid">
+  <button class="card" data-s="Website Designing" data-g="web"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 13l-2 2 2 2M15 13l2 2-2 2"/></svg><h3>Website Designing</h3><span>Responsive sites that look right on phones, tablets and desktops.</span><em>See samples ↓</em><i class="stub" aria-hidden="true"><i>ADMIT ONE</i><i class="bars"></i><i class="no">No. 001</i></i></button>
+  <button class="card" data-s="ERP Software & PC Application"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12V10M12 12V8M17 12V9"/></svg><h3>ERP Software &amp; PC Application</h3><span>Desktop and business software to manage daily operations in one place.</span><em>Enquire →</em><i class="stub" aria-hidden="true"><i>ADMIT ONE</i><i class="bars"></i><i class="no">No. 002</i></i></button>
+  <button class="card" data-s="Logo Designing" data-g="logo"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9zM12 8l4 4-4 4-4-4z"/></svg><h3>Logo Designing</h3><span>Clean, memorable marks that give your brand its own identity.</span><em>See samples ↓</em><i class="stub" aria-hidden="true"><i>ADMIT ONE</i><i class="bars"></i><i class="no">No. 003</i></i></button>
+  <button class="card" data-s="Business Card Design" data-g="card"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 15.5c.8-2 4.2-2 5 0M14 10h4M14 14h4"/></svg><h3>Business Card Design</h3><span>Print-ready cards that make your first impression count.</span><em>See samples ↓</em><i class="stub" aria-hidden="true"><i>ADMIT ONE</i><i class="bars"></i><i class="no">No. 004</i></i></button>
+  <button class="card" data-s="Video Editing"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><h3>Video Editing</h3><span>Trimmed, polished videos for promotions, events and social media.</span><em>Enquire →</em><i class="stub" aria-hidden="true"><i>ADMIT ONE</i><i class="bars"></i><i class="no">No. 005</i></i></button>
+ </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.work{min-width:0;scroll-margin-top:90px}
+.gal{align-items:start}
+.shot,.flip{display:block;width:100%;border:0;background:none;text-align:left;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.25s}
+.shot:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(224,165,58,.4)}
+figcaption{padding:12px 2px}figcaption b{display:block}figcaption span{font-size:13px;color:var(--mute)}
+.win,.logo,.face{container-type:inline-size}
+.win{background:var(--bg);color:var(--fg)}
+.w1{--bg:#fbf3e8;--fg:#3b2115;--ac:#a4522c}.w2{--bg:#0d0f0c;--fg:#f2f5ec;--ac:#c6ff3d}.w3{--bg:#f3f4f0;--fg:#1f332b;--ac:#2f5446}
+.bar{display:flex;gap:5px;align-items:center;background:#262b3b;padding:7px 10px}.bar i{width:8px;height:8px;border-radius:50%;background:#e0a53a}.bar u{margin-left:8px;text-decoration:none;font-size:10px;color:#c8cede}
+.pg{display:block;aspect-ratio:4/3.1;position:relative}
+.pg>div{position:absolute;left:5%;right:5%}
+.top{top:4%;display:flex;justify-content:space-between;font-size:3.1cqw}.top span{opacity:.7}
+.hr{top:13%;display:grid;grid-template-columns:1.3fr 1fr;gap:3cqw;align-items:center}
+.hr h4{font:800 6.4cqw/1.1 Sora,sans-serif}.hr p{font-size:3.2cqw;opacity:.75;margin:2cqw 0 3cqw}
+.hr em{display:inline-block;font:600 3cqw Inter,sans-serif;background:var(--ac);color:var(--bg);border-radius:9cqw;padding:1.4cqw 3.5cqw}
+.hr svg{width:100%}
+.tiles{bottom:3%;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.tiles span{font-size:2.7cqw;padding:2.2cqw;border-radius:2cqw;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}.tiles b{display:block;font-size:3.2cqw;color:var(--ac)}
+.logo{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo svg{width:32%}.logo strong{font-size:9cqw;margin-top:3cqw}.logo small{font-size:3.2cqw;letter-spacing:.3em}
+.flip{aspect-ratio:1.75;perspective:1000px;position:relative;margin-top:8px}
+.flip::before{content:"";position:absolute;inset:0;border-radius:6px;background:var(--under);transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .35s}
+.flip:hover::before{transform:rotate(-7deg)}
+.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg);color:var(--fg);box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.face span,.face strong,.face small{display:block}
+.face strong{font-family:Sora,sans-serif;line-height:1.2}.face small{color:var(--ac);letter-spacing:.16em;font-size:2.5cqw}
+.front>span{position:absolute}
+.mk{width:14cqw;height:14cqw}
+.bd strong{font-size:4.8cqw;margin-top:1.5cqw}
+.who strong{font-size:4.6cqw}
+.face .co{display:flex;flex-direction:column;gap:1.6cqw;font-size:2.9cqw;white-space:nowrap}
+.face .co span{display:flex;align-items:center;gap:1.8cqw}
+.ic{width:3.2cqw;height:3.2cqw;fill:var(--ac);flex:none}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.back .mk{width:20cqw;height:20cqw}.back strong{font-size:7cqw;margin-top:2cqw}.back u{text-decoration:none;font-size:2.8cqw;opacity:.7;margin-top:4cqw}
+.aurelia{--bg:#111014;--fg:#f4e6c4;--ac:#d9ad52;--under:#d9ad52}
+.aurelia .front::before{content:"";position:absolute;inset:3cqw;border:1px solid #d9ad52}
+.aurelia .front::after{content:"";position:absolute;left:44%;top:18%;bottom:18%;width:1px;background:rgba(217,173,82,.5)}
+.aurelia .bd{left:6%;width:35%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.aurelia .bd small{font-size:2.2cqw;letter-spacing:.08em;margin-top:1cqw}
+.aurelia .who{left:50%;top:19%}.aurelia .co{left:50%;bottom:19%}
+.deco{position:absolute;pointer-events:none}
+.face .deco{display:block;position:absolute}
+.shine{top:-20%;bottom:-20%;width:22%;left:0;background:linear-gradient(90deg,transparent,rgba(255,240,200,.28),transparent);transform:translateX(-200%) skewX(-18deg);animation:foil 5s ease-in-out infinite}
+@keyframes foil{0%,55%{transform:translateX(-200%) skewX(-18deg)}100%{transform:translateX(600%) skewX(-18deg)}}
+.kinfolk{--bg:linear-gradient(135deg,#0d2038,#17365a 55%,#0a1729);--fg:#f7ecdd;--ac:#e9b872;--under:linear-gradient(120deg,#8a5a2b,#f0cd93,#8a5a2b)}
+.kinfolk .front::before,.kinfolk .back::before{content:"";position:absolute;inset:2.4cqw;border:1px solid #e9b872;outline:1px solid rgba(233,184,114,.4);outline-offset:1cqw}
+.kinfolk .sky{left:0;bottom:0;width:100%;height:17%;opacity:.3}
+.kinfolk .tri{right:0;top:0;width:22cqw;height:22cqw;background:repeating-linear-gradient(45deg,#e9b872 0 1px,transparent 1px 2cqw);clip-path:polygon(0 0,100% 0,100% 100%)}
+.kinfolk .front::after{content:"";position:absolute;left:43%;top:20%;bottom:20%;width:1px;background:linear-gradient(transparent,#e9b872,transparent)}
+.kinfolk .bd{left:5%;width:36%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kinfolk .bd strong{font-size:3.8cqw;color:#f0cd93}.kinfolk .bd small{font-size:2cqw;letter-spacing:.1em;margin-top:1cqw}
+.kinfolk .who{left:49%;top:18%}.kinfolk .co{left:49%;bottom:18%}
+.rajwada{--bg:radial-gradient(circle at 30% 30%,#14604a,#05281f 75%);--fg:#f8ecc8;--ac:#e6c36a;--under:#e6c36a}
+.rajwada .orn{inset:3cqw;width:calc(100% - 6cqw);height:calc(100% - 6cqw)}
+.rajwada .bd{left:6%;width:36%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.rajwada strong{font-family:Georgia,serif}.rajwada .bd small{font-size:2cqw;margin-top:1cqw}
+.rajwada .who{left:50%;top:19%}.rajwada .co{left:50%;bottom:19%}
+.pixora{--bg:linear-gradient(120deg,#2b0a57,#5b16a8 50%,#0b6fae);--fg:#fff;--ac:#7ff6ff;--under:linear-gradient(120deg,#ff3ea5,#7ff6ff)}
+.pixora .orbA{width:40cqw;height:40cqw;border-radius:50%;right:-12cqw;top:-18cqw;background:linear-gradient(140deg,#ff3ea5,#ffb347);opacity:.85}
+.pixora .orbB{width:26cqw;height:26cqw;border-radius:50%;left:-8cqw;bottom:-14cqw;background:linear-gradient(40deg,#00e0c6,#4f7dff)}
+.pixora .grid{inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/6cqw 6cqw,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/6cqw 6cqw}
+.pixora .bd{left:7%;top:10%;display:grid;grid-template-columns:auto auto;column-gap:2cqw;align-items:center;justify-content:start}
+.pixora .bd .mk{width:12cqw;height:12cqw;grid-row:span 2}.pixora .bd strong{margin:0}.pixora .bd small{font-size:2.1cqw}
+.pixora .who{left:7%;bottom:11%}.pixora .co{right:4%;bottom:9%;padding:2.2cqw;border-radius:2cqw;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.blossom{--bg:linear-gradient(135deg,#fff6f4,#f9dbe1);--fg:#57203a;--ac:#a8476a;--under:#c9728f}
+.blossom .vine{right:0;top:0;height:100%;width:57%;opacity:.45}
+.blossom strong{font-family:Georgia,serif;font-style:italic}
+.blossom .bd{left:5%;width:36%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.blossom .bd strong{font-size:6cqw}
+.blossom .who{left:47%;top:18%}.blossom .co{left:47%;bottom:18%}
+.lumo{--bg:#f7f7f5;--fg:#111;--ac:#d93f1e;--under:#ff5a36}
+.lumo .front::before{content:"";position:absolute;width:34cqw;height:34cqw;border-radius:50%;background:#ff5a36;right:-12cqw;top:-18cqw}
+.lumo .bd{left:7%;top:10%;display:grid;grid-template-columns:auto auto;column-gap:2.5cqw;align-items:center;justify-content:start}
+.lumo .bd .mk{width:11cqw;height:11cqw;grid-row:span 2}.lumo .bd strong{margin:0;font-size:6cqw}.lumo .bd small{font-size:2.1cqw}
+.lumo .who{left:7%;bottom:12%}.lumo .co{right:6%;bottom:12%}
+html:has(dialog[open]){overflow:hidden}
+#zoom{width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;border:0;padding:0;background:#0c1122;color:var(--ivory)}
+#zoom[open]{display:flex;flex-direction:column}
+.zbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;font-size:13px;border-bottom:1px solid var(--gold)}
+.zbar .btn{padding:7px 16px;white-space:nowrap}
+#zbody{flex:1;overflow-y:auto;overscroll-behavior:contain;container-type:inline-size}
+.site{background:var(--bg);color:var(--fg);min-height:100%}
+.site button{font:inherit;cursor:pointer;color:inherit}
+.snav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px max(20px,calc((100% - 1040px)/2));background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.snav strong{font:800 19px Sora,sans-serif}.snav span{display:flex;gap:18px}.snav button{background:none;border:0;font-size:14px}.snav button:hover{color:var(--ac)}
+.shero,.s{padding:60px max(20px,calc((100% - 1040px)/2))}
+.shero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.shero h2{font-size:clamp(2.2rem,7cqw,4.4rem);margin:0}.shero h2::after{display:none}.shero p{margin:18px 0 26px;font-size:18px;opacity:.8}.shero svg{width:100%;max-width:360px;justify-self:center}
+.site .cta{background:var(--ac);color:var(--bg);border:0;border-radius:30px;padding:13px 26px;font-weight:600}
+.s{scroll-margin-top:60px}.s.alt{background:color-mix(in srgb,var(--ac) 9%,var(--bg))}.s h3{font-size:1.9rem;margin-bottom:24px}
+.wide{max-width:60ch;margin-bottom:24px;font-size:17px}
+.g2,.g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.bx{border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:14px;padding:22px}
+.bx>b{display:block;font:600 18px Sora,sans-serif;color:var(--ac);margin-bottom:6px}.bx>strong{display:block;margin-top:12px;font-size:20px}
+.bx>svg{width:100%;border-radius:8px;margin-bottom:14px;display:block}
+.bx ul{list-style:none}.bx li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--ac) 30%,transparent)}
+.demo{display:flex;flex-wrap:wrap;gap:12px}.demo input{flex:1 1 220px;width:auto;background:transparent;color:inherit;color-scheme:normal;border-color:var(--ac)}
+.said{margin-top:14px;min-height:1.6em}
+.sfoot{padding:30px 20px;text-align:center;font-size:13px;border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}.sfoot b,.sfoot span{display:block}
+@container (max-width:640px){.shero{grid-template-columns:1fr;padding-top:36px}.shero svg{max-width:220px;order:-1}.shero,.s{padding-bottom:40px}.snav span{gap:14px}}
+</style>
+<section id="samples">
+ <h2>Design samples</h2>
+ <p class="lead">Concept designs for made-up brands, to show possible styles. They are not client projects.</p>
+ <div class="gal">
+  <figure class="work"><button class="shot" aria-label="Enlarge the Zentara Café website concept (opens the full site)"><div class="win w1"><div class="bar"><i></i><i></i><i></i><u>zentara.example</u></div>
+   <div class="pg"><div class="top"><strong>Zentara Café</strong><span>Menu · Story · Visit</span></div><div class="hr"><div><h4>Slow mornings, strong coffee.</h4><p>Fresh roasts and warm bakes daily.</p><em>See the menu</em></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="55" r="44" fill="#e9c9a1"/><path d="M26 45h44v14a22 22 0 0 1-44 0z" fill="#5a3220"/><path d="M70 50h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#5a3220" stroke-width="5"/><path d="M38 36q-6-8 0-16M50 36q-6-8 0-16M62 36q-6-8 0-16" fill="none" stroke="#a4643c" stroke-width="3" stroke-linecap="round"/></svg></div><div class="tiles"><span><b>Coffee</b>Single origin</span><span><b>Bakery</b>Baked today</span><span><b>Events</b>Book a table</span></div></div></div></button>
+   <figcaption><b>Café website</b><span>Click to open the full site</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the NIVARO FIT website concept (opens the full site)"><div class="win w2"><div class="bar"><i></i><i></i><i></i><u>nivaro.example</u></div>
+   <div class="pg"><div class="top"><strong>NIVARO FIT</strong><span>Plans · Classes · Join</span></div><div class="hr"><div><h4>Train harder. Feel lighter.</h4><p>Coaching for every level.</p><em>Start now</em></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#c6ff3d" stroke-width="3" stroke-dasharray="190 80"/><g fill="#c6ff3d"><rect x="20" y="36" width="9" height="28" rx="3"/><rect x="31" y="42" width="7" height="16" rx="2"/><rect x="38" y="47" width="24" height="6"/><rect x="62" y="42" width="7" height="16" rx="2"/><rect x="71" y="36" width="9" height="28" rx="3"/></g></svg></div><div class="tiles"><span><b>Strength</b>Build muscle</span><span><b>Cardio</b>Burn and move</span><span><b>Yoga</b>Stretch, breathe</span></div></div></div></button>
+   <figcaption><b>Fitness studio website</b><span>Click to open the full site</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Orvella Interiors website concept (opens the full site)"><div class="win w3"><div class="bar"><i></i><i></i><i></i><u>orvella.example</u></div>
+   <div class="pg"><div class="top"><strong>Orvella Interiors</strong><span>Projects · Services · Contact</span></div><div class="hr"><div><h4>Spaces that feel like you.</h4><p>Homes and offices, thoughtfully done.</p><em>View projects</em></div><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="42" fill="#cfdad3"/><path d="M24 62V50a8 8 0 0 1 16 0v4h20v-4a8 8 0 0 1 16 0v12z" fill="#2f5446"/><path d="M28 62v9M72 62v9M50 16v12" stroke="#2f5446" stroke-width="3"/><path d="M40 36l10-9 10 9z" fill="#c58b4e"/></svg></div><div class="tiles"><span><b>Living</b>Calm and open</span><span><b>Kitchen</b>Smart storage</span><span><b>Office</b>Focus friendly</span></div></div></div></button>
+   <figcaption><b>Interior studio website</b><span>Click to open the full site</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Organic farm logo concept"><div class="logo" style="background:#f4efe4;color:#1f4d3a"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C80 26 82 62 50 90C18 62 20 26 50 8z" fill="#2f7a57"/><path d="M50 30v60M50 52l16-13M50 68L34 55" stroke="#f4efe4" stroke-width="4" fill="none"/></svg><strong style="font-family:Sora">verdana farms</strong><small>FRESH · LOCAL</small></div></button>
+   <figcaption><b>Organic farm</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Technology company logo concept"><div class="logo" style="background:#0f1b33;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 80L50 14l36 66H68L50 46 32 80z" fill="#4cc9f0"/><circle cx="50" cy="70" r="9" fill="#f72585"/></svg><strong style="font-family:Sora">ALTIVE</strong><small>CLOUD SYSTEMS</small></div></button>
+   <figcaption><b>Technology company</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Beauty studio logo concept"><div class="logo" style="background:#fbe9e7;color:#7a2e3a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#b9555f" stroke-width="2"/><g fill="#b9555f"><ellipse cx="50" cy="34" rx="9" ry="18"/><ellipse cx="34" cy="55" rx="9" ry="18" transform="rotate(-60 34 55)"/><ellipse cx="66" cy="55" rx="9" ry="18" transform="rotate(60 66 55)"/></g></svg><strong style="font-family:Georgia,serif">Mirelle</strong><small>BEAUTY STUDIO</small></div></button>
+   <figcaption><b>Beauty studio</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Delivery service logo concept"><div class="logo" style="background:#ffb703;color:#1d1d1d"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#1d1d1d"/><path d="M56 16L30 56h18l-6 28 28-42H52z" fill="#ffb703"/></svg><strong style="font-family:Sora">VOLTKART</strong><small>FAST DELIVERY</small></div></button>
+   <figcaption><b>Delivery service</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Consulting firm logo concept"><div class="logo" style="background:#14213d;color:#f1d9a0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l36 14v26c0 22-16 36-36 44C30 84 14 70 14 48V22z" fill="none" stroke="#f1d9a0" stroke-width="4"/><path d="M32 62V36l18 16 18-16v26" fill="none" stroke="#f1d9a0" stroke-width="6"/></svg><strong style="font-family:Georgia,serif">MERIDEX</strong><small>ADVISORY</small></div></button>
+   <figcaption><b>Consulting firm</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="shot" aria-label="Enlarge the Learning centre logo concept"><div class="logo" style="background:#5a3ec8;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="14" width="34" height="34" rx="17" fill="#ffd166"/><rect x="52" y="14" width="34" height="34" rx="6" fill="#06d6a0"/><rect x="14" y="52" width="34" height="34" rx="6" fill="#ef476f"/><path d="M69 52l19 34H50z" fill="#fff"/></svg><strong style="font-family:Sora">PlayNook</strong><small>KIDS LEARNING</small></div></button>
+   <figcaption><b>Learning centre</b><span>Logo concept</span></figcaption></figure>
+  <figure class="work"><button class="flip aurelia" aria-pressed="false" aria-label="Flip the Event planner business card"><span class="inner">
+   <span class="face front"><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L62 38 92 50 62 62 50 92 38 62 8 50 38 38z" fill="#d9ad52"/></svg><strong>AURELIA</strong><small>EVENTS &amp; WEDDINGS</small></span><span class="who"><strong>Sample Name</strong><small>Event Planner</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@aurelia.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L62 38 92 50 62 62 50 92 38 62 8 50 38 38z" fill="#d9ad52"/></svg><strong>AURELIA</strong><small>EVENTS &amp; WEDDINGS</small><u>www.aurelia.example</u></span></span></button>
+   <figcaption><b>Event planner business card</b><span>Black and gold · tap to see the back</span></figcaption></figure>
+  <figure class="work"><button class="flip kinfolk" aria-pressed="false" aria-label="Flip the Builder business card"><span class="inner">
+   <span class="face front"><svg class="deco sky" viewBox="0 0 350 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V48h22V30h26v18h14V14h20l10-10 10 10v34h16V38h30v22h18V24h34v36h14V44l18-14 18 14v16h16V10h28v40h14V34h22v36" fill="none" stroke="#e9b872" stroke-width="1"/></svg><span class="deco tri"></span><span class="deco shine"></span><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="none" stroke="#e9b872" stroke-width="4"/><path d="M27 52L50 31l23 21v22H57V60H43v14H27z" fill="#e9b872"/></svg><strong>KINFOLK HOMES</strong><small>BUILD · RENOVATE</small></span><span class="who"><strong>Sample Name</strong><small>Site Engineer</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@kinfolk.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><svg class="deco sky" viewBox="0 0 350 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V48h22V30h26v18h14V14h20l10-10 10 10v34h16V38h30v22h18V24h34v36h14V44l18-14 18 14v16h16V10h28v40h14V34h22v36" fill="none" stroke="#e9b872" stroke-width="1"/></svg><span class="deco tri"></span><span class="deco shine"></span><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="none" stroke="#e9b872" stroke-width="4"/><path d="M27 52L50 31l23 21v22H57V60H43v14H27z" fill="#e9b872"/></svg><strong>KINFOLK HOMES</strong><small>BUILD · RENOVATE</small><u>www.kinfolk.example</u></span></span></button>
+   <figcaption><b>Builder business card</b><span>Navy and copper foil · tap to see the back</span></figcaption></figure>
+  <figure class="work"><button class="flip lumo" aria-pressed="false" aria-label="Flip the Photographer business card"><span class="inner">
+   <span class="face front"><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#111" stroke-width="7"/><circle cx="62" cy="40" r="10" fill="#ff5a36"/></svg><strong>lumo</strong><small>PHOTOGRAPHY</small></span><span class="who"><strong>Sample Name</strong><small>Photographer</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@lumo.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#111" stroke-width="7"/><circle cx="62" cy="40" r="10" fill="#ff5a36"/></svg><strong>lumo</strong><small>PHOTOGRAPHY</small><u>www.lumo.example</u></span></span></button>
+   <figcaption><b>Photographer business card</b><span>Minimal white · tap to see the back</span></figcaption></figure>
+  <figure class="work"><button class="flip rajwada" aria-pressed="false" aria-label="Flip the Jeweller business card"><span class="inner">
+   <span class="face front"><svg class="deco orn" viewBox="0 0 350 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e6c36a" stroke-width="1.2"><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(350 0) scale(-1 1)"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(0 200) scale(1 -1)"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(350 200) scale(-1 -1)"/></g></svg><span class="deco shine"></span><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 34l14-18h32l14 18-30 50z" fill="none" stroke="#e6c36a" stroke-width="4"/><path d="M20 34h60M34 16l16 68 16-68" fill="none" stroke="#e6c36a" stroke-width="2"/></svg><strong>RAJWADA</strong><small>FINE JEWELLERS</small></span><span class="who"><strong>Sample Name</strong><small>Store Manager</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@rajwada.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><svg class="deco orn" viewBox="0 0 350 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e6c36a" stroke-width="1.2"><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(350 0) scale(-1 1)"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(0 200) scale(1 -1)"/><path d="M4 34V4h30M12 26c0-8 6-14 14-14M4 4l14 14" transform="translate(350 200) scale(-1 -1)"/></g></svg><span class="deco shine"></span><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 34l14-18h32l14 18-30 50z" fill="none" stroke="#e6c36a" stroke-width="4"/><path d="M20 34h60M34 16l16 68 16-68" fill="none" stroke="#e6c36a" stroke-width="2"/></svg><strong>RAJWADA</strong><small>FINE JEWELLERS</small><u>www.rajwada.example</u></span></span></button>
+   <figcaption><b>Jeweller business card</b><span>Emerald and gold ornament · tap to see the back</span></figcaption></figure>
+  <figure class="work"><button class="flip pixora" aria-pressed="false" aria-label="Flip the Digital studio business card"><span class="inner">
+   <span class="face front"><span class="deco orbA"></span><span class="deco orbB"></span><span class="deco grid"></span><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" fill="#fff" opacity=".2"/><path d="M36 30h22a17 17 0 0 1 0 34H48v14H36zM48 42v10h9a5 5 0 0 0 0-10z" fill="#fff" fill-rule="evenodd"/></svg><strong>PIXORA</strong><small>DIGITAL STUDIO</small></span><span class="who"><strong>Sample Name</strong><small>Creative Lead</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@pixora.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><span class="deco orbA"></span><span class="deco orbB"></span><span class="deco grid"></span><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" fill="#fff" opacity=".2"/><path d="M36 30h22a17 17 0 0 1 0 34H48v14H36zM48 42v10h9a5 5 0 0 0 0-10z" fill="#fff" fill-rule="evenodd"/></svg><strong>PIXORA</strong><small>DIGITAL STUDIO</small><u>www.pixora.example</u></span></span></button>
+   <figcaption><b>Digital studio business card</b><span>Neon gradient and glass · tap to see the back</span></figcaption></figure>
+  <figure class="work"><button class="flip blossom" aria-pressed="false" aria-label="Flip the Boutique business card"><span class="inner">
+   <span class="face front"><svg class="deco vine" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#c9728f" stroke-width="1"><path d="M100 8C70 10 55 30 60 55s-8 38-30 45"/><path d="M82 13c-2-10 8-14 12-12 0 8-5 12-12 12zM64 30c-12-2-14-12-12-15 8 0 13 7 12 15zM60 55c10-10 20-6 22-3-5 7-15 8-22 3zM52 82c-11 1-16-7-15-11 9-1 15 4 15 11z"/></g></svg><span class="bd"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#a8476a" stroke-width="3"><path d="M50 20c14 12 14 34 0 46-14-12-14-34 0-46z"/><path d="M50 66C30 68 16 54 14 36c20 0 34 12 36 30zM50 66c20 2 34-12 36-30-20 0-34 12-36 30zM30 80h40"/></g></svg><strong>Blossom</strong><small>BOUTIQUE</small></span><span class="who"><strong>Sample Name</strong><small>Fashion Designer</small></span><span class="co"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l4 1 1 5-3 2c1.5 3 2.5 4 5.5 5.5l2-3 5 1 1 4-3 3C10 21.5 2.5 14 3 6z"/></svg>+91 00000 00000</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM4 7l8 6 8-6z" fill-rule="evenodd"/></svg>hello@blossom.example</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill-rule="evenodd"/></svg>12 Sample Street, City</span></span></span>
+   <span class="face back"><svg class="deco vine" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#c9728f" stroke-width="1"><path d="M100 8C70 10 55 30 60 55s-8 38-30 45"/><path d="M82 13c-2-10 8-14 12-12 0 8-5 12-12 12zM64 30c-12-2-14-12-12-15 8 0 13 7 12 15zM60 55c10-10 20-6 22-3-5 7-15 8-22 3zM52 82c-11 1-16-7-15-11 9-1 15 4 15 11z"/></g></svg><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#a8476a" stroke-width="3"><path d="M50 20c14 12 14 34 0 46-14-12-14-34 0-46z"/><path d="M50 66C30 68 16 54 14 36c20 0 34 12 36 30zM50 66c20 2 34-12 36-30-20 0-34 12-36 30zM30 80h40"/></g></svg><strong>Blossom</strong><small>BOUTIQUE</small><u>www.blossom.example</u></span></span></button>
+   <figcaption><b>Boutique business card</b><span>Blush floral line art · tap to see the back</span></figcaption></figure>
+ </div>
+ <div class="row" style="margin-top:20px"><button class="btn solid" id="like">I want something like this</button></div>
+ <dialog id="zoom" aria-label="Sample website"><div class="zbar"><span>Concept sample · made-up business and prices</span><button class="btn" id="zx">Close ✕</button></div><div id="zbody"></div></dialog>
+<template id="t0"><div class="site w1">
+<div class="snav"><strong>Zentara Café</strong><span><button data-go="menu">Menu</button><button data-go="story">Story</button><button data-go="visit">Visit</button></span></div>
+<div class="shero"><div><h2>Slow mornings, strong coffee.</h2><p>Fresh roasts and warm bakes daily, in a room made for lingering.</p><button class="cta" data-go="menu">See the menu</button></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="55" r="44" fill="#e9c9a1"/><path d="M26 45h44v14a22 22 0 0 1-44 0z" fill="#5a3220"/><path d="M70 50h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#5a3220" stroke-width="5"/><path d="M38 36q-6-8 0-16M50 36q-6-8 0-16M62 36q-6-8 0-16" fill="none" stroke="#a4643c" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="s " data-sec="menu"><h3>Our menu</h3><div class="g2"><div class="bx"><b>Coffee</b><ul><li><span>Espresso</span><b>₹90</b></li><li><span>Cappuccino</span><b>₹140</b></li><li><span>Cold brew</span><b>₹160</b></li><li><span>Filter coffee</span><b>₹70</b></li></ul></div><div class="bx"><b>Bakes</b><ul><li><span>Butter croissant</span><b>₹120</b></li><li><span>Banana bread</span><b>₹110</b></li><li><span>Cinnamon roll</span><b>₹130</b></li><li><span>Choco brownie</span><b>₹100</b></li></ul></div></div></div>
+<div class="s alt" data-sec="story"><h3>Our story</h3><p class="wide">Zentara began with one idea: a calm corner where mornings are not rushed. Beans are roasted in small batches and the oven starts before sunrise.</p><div class="g3"><div class="bx"><b>Source</b><p>Beans picked from hill farms.</p></div><div class="bx"><b>Roast</b><p>Small batches every week.</p></div><div class="bx"><b>Serve</b><p>Brewed fresh for each cup.</p></div></div></div>
+<div class="s " data-sec="visit"><h3>Visit us</h3><div class="g3"><div class="bx"><b>Weekdays</b><p>Doors open early for commuters.</p><strong>7 am – 9 pm</strong></div><div class="bx"><b>Weekends</b><p>Slow brunch and live music.</p><strong>8 am – 11 pm</strong></div><div class="bx"><b>Find us</b><p>12 Sample Street, City.</p><strong>Free parking</strong></div></div></div>
+<div class="s" data-sec="contact"><h3>Book a table</h3><div class="demo"><input aria-label="Name" placeholder="Your name"><input aria-label="Phone" placeholder="Phone number"><button class="cta" data-demo>Send request</button></div><p class="said" role="status"></p></div>
+<div class="sfoot"><b>Zentara Café</b><span>+91 00000 00000 · hello@zentara.example · 12 Sample Street, City</span></div>
+</div></template>
+<template id="t1"><div class="site w2">
+<div class="snav"><strong>NIVARO FIT</strong><span><button data-go="plans">Plans</button><button data-go="classes">Classes</button><button data-go="coach">Why us</button><button data-go="contact">Join</button></span></div>
+<div class="shero"><div><h2>Train harder. Feel lighter.</h2><p>Coaching for every level, from first squat to personal best.</p><button class="cta" data-go="plans">Start now</button></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#c6ff3d" stroke-width="3" stroke-dasharray="190 80"/><g fill="#c6ff3d"><rect x="20" y="36" width="9" height="28" rx="3"/><rect x="31" y="42" width="7" height="16" rx="2"/><rect x="38" y="47" width="24" height="6"/><rect x="62" y="42" width="7" height="16" rx="2"/><rect x="71" y="36" width="9" height="28" rx="3"/></g></svg></div>
+<div class="s " data-sec="plans"><h3>Membership plans</h3><div class="g3"><div class="bx"><b>Starter</b><p>Gym floor access and one intro session.</p><strong>₹999 / month</strong></div><div class="bx"><b>Plus</b><p>All group classes and a training plan.</p><strong>₹1,799 / month</strong></div><div class="bx"><b>Pro</b><p>Personal coaching and diet guidance.</p><strong>₹3,499 / month</strong></div></div></div>
+<div class="s alt" data-sec="classes"><h3>Weekly classes</h3><div class="bx"><ul><li><span>Mon · Strength basics</span><b>6:00 am</b></li><li><span>Tue · HIIT burn</span><b>7:00 pm</b></li><li><span>Wed · Yoga flow</span><b>6:30 am</b></li><li><span>Thu · Core and mobility</span><b>7:00 pm</b></li><li><span>Sat · Open training</span><b>8:00 am</b></li></ul></div></div>
+<div class="s " data-sec="coach"><h3>Why train here</h3><div class="g3"><div class="bx"><b>Coached sessions</b><p>A trainer checks your form.</p></div><div class="bx"><b>Modern equipment</b><p>Racks, cardio and free weights.</p></div><div class="bx"><b>Progress tracking</b><p>Review your goals each month.</p></div></div></div>
+<div class="s" data-sec="contact"><h3>Claim a trial class</h3><div class="demo"><input aria-label="Name" placeholder="Your name"><input aria-label="Phone" placeholder="Phone number"><button class="cta" data-demo>Send request</button></div><p class="said" role="status"></p></div>
+<div class="sfoot"><b>NIVARO FIT</b><span>+91 00000 00000 · hello@nivaro.example · 12 Sample Street, City</span></div>
+</div></template>
+<template id="t2"><div class="site w3">
+<div class="snav"><strong>Orvella Interiors</strong><span><button data-go="projects">Projects</button><button data-go="services">Services</button><button data-go="contact">Contact</button></span></div>
+<div class="shero"><div><h2>Spaces that feel like you.</h2><p>Homes and offices, thoughtfully designed and carefully finished.</p><button class="cta" data-go="projects">View projects</button></div><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="42" fill="#cfdad3"/><path d="M24 62V50a8 8 0 0 1 16 0v4h20v-4a8 8 0 0 1 16 0v12z" fill="#2f5446"/><path d="M28 62v9M72 62v9M50 16v12" stroke="#2f5446" stroke-width="3"/><path d="M40 36l10-9 10 9z" fill="#c58b4e"/></svg></div>
+<div class="s " data-sec="projects"><h3>Featured projects</h3><div class="g3"><div class="bx"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#e7dccb"/><path d="M20 58V42a8 8 0 0 1 16 0v6h48v-6a8 8 0 0 1 16 0v16zM28 58v8M92 58v8" fill="#2f5446" stroke="#2f5446" stroke-width="4"/></svg><b>Courtyard home</b><p>Warm wood and soft daylight.</p></div><div class="bx"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#d5e0d9"/><path d="M10 46h100v26H10zM16 12h30v20H16zM74 12h30v20H74zM60 8v20M50 28h20" fill="#2f5446" stroke="#2f5446" stroke-width="3"/></svg><b>Galley kitchen</b><p>Every inch put to work.</p></div><div class="bx"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#e9d3c3"/><path d="M18 44h84v6H18zM24 50v22M96 50v22M44 20h32v18H44zM60 38v6" fill="#2f5446" stroke="#2f5446" stroke-width="4"/></svg><b>Studio office</b><p>Quiet corners for focus.</p></div></div></div>
+<div class="s alt" data-sec="services"><h3>What we do</h3><div class="g3"><div class="bx"><b>Home interiors</b><p>Living, bedroom and kitchen design.</p></div><div class="bx"><b>Office fit-outs</b><p>Layouts that help teams work well.</p></div><div class="bx"><b>Styling</b><p>Colour, lighting and furniture picks.</p></div></div></div>
+<div class="s " data-sec="process"><h3>How it works</h3><div class="g3"><div class="bx"><b>1. Meet</b><p>We visit and listen to your needs.</p></div><div class="bx"><b>2. Design</b><p>You review layouts and materials.</p></div><div class="bx"><b>3. Build</b><p>We manage the work to handover.</p></div></div></div>
+<div class="s" data-sec="contact"><h3>Request a consultation</h3><div class="demo"><input aria-label="Name" placeholder="Your name"><input aria-label="Phone" placeholder="Phone number"><button class="cta" data-demo>Send request</button></div><p class="said" role="status"></p></div>
+<div class="sfoot"><b>Orvella Interiors</b><span>+91 00000 00000 · hello@orvella.example · 12 Sample Street, City</span></div>
+</div></template>
+</section>
+
+<style>
+form{display:grid;gap:14px;max-width:640px;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(8px)}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input,select,textarea{width:100%;font:15px Inter,sans-serif;color:var(--ivory);background:#0c1122;border:1px solid var(--line);border-radius:10px;padding:12px;color-scheme:dark}
+#note{font-size:13px;color:var(--hi);min-height:1.4em}
+#f{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(5px) saturate(1.4);backdrop-filter:blur(5px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 34px rgba(224,165,58,.18)}
+#f input,#f select,#f textarea{background:rgba(255,255,255,.07)}
+#f option{background:#0c1122}
+</style>
+<section id="enquiry">
+ <h2>Tell me about your project</h2>
+ <p class="lead">Fill this in, then send it through WhatsApp or email.</p>
+ <form id="f">
+  <label>Your name<input id="nm" autocomplete="name" required></label>
+  <label>Service<select id="sv"><option>Website Designing</option><option>ERP Software &amp; PC Application</option><option>Logo Designing</option><option>Business Card Design</option><option>Video Editing</option></select></label>
+  <label>Details<textarea id="ms" rows="4" required></textarea></label>
+  <div class="row"><a class="btn solid" id="wa" target="_blank" rel="noopener" href="https://wa.me/917695909063">Send on WhatsApp</a><a class="btn" id="em" target="_blank" rel="noopener" href="mailto:harishgopal20@gmail.com">Send by email</a><button type="button" class="btn" id="cp">Copy message</button></div>
+  <div id="note" role="status"></div>
+ </form>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.info{padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--glass);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.info small{color:var(--gold);letter-spacing:.18em;font-weight:600}
+.info p{overflow-wrap:anywhere;font-size:17px}
+.info .btn{padding:8px 18px}
+.info .row{margin-top:auto}
+footer{text-align:center;padding:30px 20px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.contact{display:block;max-width:640px;padding:12px 28px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(5px) saturate(1.4);backdrop-filter:blur(5px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 34px rgba(224,165,58,.18)}
+.contact .info{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border:0;border-radius:0;background:none}
+.info small{grid-column:1}.info p{grid-column:1}.info .row{grid-column:2;grid-row:1/span 2;margin:0}
+@media(max-width:560px){.contact{padding:10px 20px}.contact .info{grid-template-columns:1fr}.info .row{grid-column:1;grid-row:auto;margin-top:8px}}
+</style>
+<section id="contact">
+ <h2>Contact</h2>
+ <p class="lead">Call, write or visit.</p>
+ <div class="contact">
+  <div class="info"><small>PHONE</small><p>+91 76959 09063</p><div class="row"><a class="btn" href="tel:+917695909063">Call</a><button class="btn" data-copy="+91 76959 09063">Copy</button></div></div>
+  <div class="info"><small>EMAIL</small><p>harishgopal20@gmail.com</p><div class="row"><a class="btn" href="mailto:harishgopal20@gmail.com">Email</a><button class="btn" data-copy="harishgopal20@gmail.com">Copy</button></div></div>
+  <div class="info"><small>ADDRESS</small><p>74, Main Road, Jothi Nagar Main Rd, O.K. Palayam, Mudaliarpet, Puducherry - 605004</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=74+Main+Road+Jothi+Nagar+Mudaliarpet+Puducherry+605004">Open map</a><button class="btn" data-copy="74, Main Road, Jothi Nagar Main Rd, O.K. Palayam, Mudaliarpet, Puducherry - 605004">Copy</button></div></div>
+ </div>
+</section>
+</main>
+<footer>© <span id="yr">2026</span> G. Harish · Designer &amp; Software Engineer</footer>
+
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('yr').textContent=new Date().getFullYear();
+
+/* glitter sky */
+const c=$('sky'),x=c.getContext('2d');let W,H,P=[],S=[],m={x:-999,y:-999},last=0;
+const glow=document.createElement('canvas');glow.width=glow.height=64;
+{const g=glow.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,245,215,1)');r.addColorStop(.2,'rgba(255,205,110,.55)');r.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:Math.min(150,W*H/8000|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:-Math.random()*.3-.05,r:Math.random()*1.8+.5,t:Math.random()*6.3,s:Math.random()*.03+.01}))}
+function flare(px,py,l,a){x.globalAlpha=a;x.strokeStyle='#fff3cf';x.lineWidth=.8;x.beginPath();x.moveTo(px-l,py);x.lineTo(px+l,py);x.moveTo(px,py-l);x.lineTo(px,py+l);x.stroke()}
+function burst(px,py,n,f){for(let i=0;i<n&&S.length<300;i++){const a=Math.random()*6.3,v=Math.random()*f;S.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1})}}
+function draw(now){
+ x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ const sweep=(now*.22)%(W+H+900)-200;
+ for(const p of P){
+  p.x+=p.vx;p.y+=p.vy;p.t+=p.s;
+  const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+  if(d<120&&d>0){p.x+=dx/d*(120-d)*.03;p.y+=dy/d*(120-d)*.03}
+  if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+  const lit=Math.max(0,1-Math.abs(p.x+p.y-sweep)/110), tw=Math.pow(Math.sin(p.t)*.5+.5,3), a=Math.min(1,.25+tw*.75+lit), g=p.r*(6+tw*6+lit*10);
+  x.globalAlpha=a;x.drawImage(glow,p.x-g/2,p.y-g/2,g,g);
+  if(p.r>1.5&&(tw>.7||lit>.5))flare(p.x,p.y,p.r*6*Math.max(tw,lit),a);
+  if(d<150){x.globalAlpha=(1-d/150)*.35;x.strokeStyle='#e0a53a';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}
+ }
+ for(let i=S.length;i--;){const s=S[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.04;s.life-=.022;
+  if(s.life<=0){S.splice(i,1);continue}
+  x.globalAlpha=s.life;x.drawImage(glow,s.x-7,s.y-7,14,14);flare(s.x,s.y,7*s.life,s.life)}
+ x.globalAlpha=1;
+ if(!calm)requestAnimationFrame(draw);
+}
+size();addEventListener('resize',()=>{size();if(calm)draw(0)});requestAnimationFrame(draw);
+addEventListener('pointermove',e=>{m={x:e.clientX,y:e.clientY};if(!calm&&e.timeStamp-last>45){last=e.timeStamp;burst(m.x,m.y,2,1)}});
+addEventListener('pointerdown',e=>{if(!calm)burst(e.clientX,e.clientY,26,4)});
+document.addEventListener('pointerleave',()=>m={x:-999,y:-999});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')m={x:-999,y:-999}});
+
+/* typing */
+if(!calm){const w=['Website Designing','ERP Software & PC Apps','Logo Designing','Business Card Design','Video Editing'];let i=0,n=w[0].length,dir=-1;
+(function tick(){n+=dir;$('type').textContent=w[i].slice(0,n)||'\u00a0';let t=dir>0?75:35;
+ if(dir>0&&n===w[i].length){dir=-1;t=1600}else if(dir<0&&n===0){dir=1;i=(i+1)%w.length}setTimeout(tick,t)})()}
+
+/* client count */
+if(!calm){let t0;requestAnimationFrame(function up(t){t0??=t;const k=Math.min(1,(t-t0)/1800);$('cnt').textContent=Math.round(50*(1-(1-k)**3));if(k<1)requestAnimationFrame(up)})}
+
+/* cards */
+document.querySelectorAll('.card>svg').forEach(s=>{const w=s.cloneNode(true);w.classList.add('wm');w.setAttribute('aria-hidden','true');s.parentNode.append(w)});
+document.querySelectorAll('.card').forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;
+  el.style.setProperty('--mx',a*100+'%');el.style.setProperty('--my',b*100+'%');
+  if(!calm)el.style.transform=`perspective(700px) rotateX(${(.5-b)*9}deg) rotateY(${(a-.5)*9}deg)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='');
+ el.addEventListener('click',()=>{if(el.dataset.g){show(el.dataset.g);return}$('sv').value=el.dataset.s;sync();$('enquiry').scrollIntoView();$('nm').focus({preventScroll:true})});
+});
+
+/* samples */
+const show=t=>document.querySelector({web:'.win',logo:'.logo',card:'.flip'}[t]).closest('.work').scrollIntoView();
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+document.querySelectorAll('.shot').forEach(b=>{const w=b.querySelector('.win');
+ b.addEventListener('click',()=>{if(w){$('zbody').replaceChildren($('t'+(+w.classList[1].slice(1)-1)).content.cloneNode(true))}
+  else{const l=b.firstElementChild.cloneNode(true);l.style.cssText+=';max-width:720px;margin:6vh auto';$('zbody').replaceChildren(l)}
+  $('zoom').showModal();$('zbody').scrollTop=0})});
+$('zbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go)$('zbody').querySelector(`[data-sec="${t.dataset.go}"]`).scrollIntoView();
+ if('demo' in t.dataset)$('zbody').querySelector('.said').textContent='This is a sample website, so nothing was sent.'});
+$('zx').addEventListener('click',()=>$('zoom').close());
+$('like').addEventListener('click',()=>{$('enquiry').scrollIntoView();$('nm').focus({preventScroll:true})});
+
+/* enquiry */
+const msg=()=>`Hello Harish, I am ${$('nm').value.trim()}.\nService: ${$('sv').value}\n${$('ms').value.trim()}`;
+function sync(){$('wa').href='https://wa.me/917695909063?text='+encodeURIComponent(msg());
+ $('em').href='mailto:harishgopal20@gmail.com?subject='+encodeURIComponent('Enquiry: '+$('sv').value)+'&body='+encodeURIComponent(msg())}
+$('f').addEventListener('input',sync);
+$('f').addEventListener('submit',e=>e.preventDefault());
+for(const id of['wa','em'])$(id).addEventListener('click',e=>{sync();if(!$('f').reportValidity())e.preventDefault()});
+async function copy(t,done){try{await navigator.clipboard.writeText(t);done(true)}catch{done(false)}}
+$('cp').addEventListener('click',()=>{if($('f').reportValidity())copy(msg(),ok=>$('note').textContent=ok?'Message copied.':'Copy was blocked. Please select and copy the text yourself.')});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,ok=>{b.textContent=ok?'Copied ✓':'Select text to copy';setTimeout(()=>b.textContent='Copy',1800)})));
+const keep=d=>{for(const k of['nm','sv','ms'])if(d&&d[k]!=null)$(k).value=d[k];sync()};
+window.claude?.hot?.snapshot(()=>({nm:$('nm').value,sv:$('sv').value,ms:$('ms').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(keep):keep(window.claude?.hot?.data);
+
+/* active nav */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
